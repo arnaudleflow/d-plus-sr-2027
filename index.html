@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D+ Social Run 2027</title>
+<meta name="claude:search" content="Une page de présentation qui se raconte au défilement, sur l’organisation 2027 d’un social run du samedi à Montmartre. On fait défiler pour voir apparaître, dans l’ordre, le constat, les propositions et le calendrier. Fond beige, aubergine profond et bandes ondulées animées. Genre scrollytelling, pitch animé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Plan : une scène par slide, plein écran, dans l’ordre de la présentation. Beige ATRP + aubergine + une pointe d’orange. Les bandes ondulées coulent en continu. */
+:root{--beige:#E8E4D9;--paper:#F3F0E8;--aub:#22083D;--aub2:#341A52;--body:#4A3A5C;--soft:#D9D2E3;--acc:#B3441A;--accl:#F2A26E;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--beige);color:var(--aub);font:18px/1.5 'Kanit',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+section{position:relative;min-height:100vh;min-height:100svh;padding:clamp(72px,10vh,120px) clamp(20px,6vw,96px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.wrap{max-width:1240px;width:100%;margin:0 auto;position:relative;z-index:2}
+.eyebrow{font-weight:700;font-size:15px;color:var(--acc);margin-bottom:18px;letter-spacing:.02em}
+.dark{background:var(--aub);color:var(--beige)}.dark .eyebrow{color:var(--accl)}.dark p{color:var(--soft)}
+.paper{background:var(--paper)}
+h2{font-size:clamp(34px,5.6vw,72px);line-height:1.02;font-weight:800;letter-spacing:-.015em;max-width:17ch;margin-bottom:clamp(28px,5vh,56px)}
+h3{font-size:clamp(20px,2.2vw,28px);line-height:1.15;font-weight:700;margin-bottom:8px}
+p{color:var(--body);font-size:clamp(16px,1.5vw,20px)}
+.rv{opacity:0;transform:translateY(38px);transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.in .rv{opacity:1;transform:none}
+.in .rv:nth-child(2){transition-delay:.4s}.in .rv:nth-child(3){transition-delay:.8s}.in .rv:nth-child(4){transition-delay:1.2s}.in .rv:nth-child(5){transition-delay:1.6s}
+.card{background:var(--paper);border-radius:28px;padding:clamp(22px,3vw,40px)}
+.paper .card{background:var(--beige)}
+.card.hl{background:var(--aub);color:var(--beige)}.card.hl p{color:var(--soft)}
+.grid{display:grid;gap:clamp(14px,2vw,28px);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.big{font-size:clamp(56px,8vw,120px);font-weight:900;line-height:.95;letter-spacing:-.03em;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.waves{position:absolute;top:0;right:0;height:100%;width:min(34vw,520px);z-index:1;overflow:hidden;pointer-events:none}
+.waves svg{position:absolute;left:0;top:-340px;width:100%;height:calc(100% + 680px);animation:flow 14s linear infinite}
+@keyframes flow{to{transform:translateY(340px)}}
+#bar{position:fixed;left:0;top:0;height:5px;width:0;background:var(--acc);z-index:20}
+.w{display:inline-block;opacity:0;transform:translateY(.55em) rotate(3deg);filter:blur(6px);transition:opacity 1.2s,transform 1.4s cubic-bezier(.2,.8,.2,1),filter 1.2s}
+.in .w{opacity:1;transform:none;filter:none}
+.card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 18px 40px -18px rgba(34,8,61,.45)}
+#dots{position:fixed;right:clamp(8px,1.6vw,22px);top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:10px;padding:10px 6px;border-radius:999px;background:rgba(232,228,217,.75);backdrop-filter:blur(6px)}
+#dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:var(--aub);opacity:.25;transition:opacity .3s,transform .3s}
+#dots button.on{opacity:1;transform:scale(1.5);background:var(--acc)}
+#dots button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:600px){#dots{display:none}}
+section:not(.in) *,section:not(.in) *::before,section:not(.in) *::after{transition-duration:0s!important;transition-delay:0s!important}
+#replay{all:unset;cursor:pointer;margin-top:28px;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--aub);background:var(--accl);border-radius:999px;padding:12px 22px;min-height:44px;box-sizing:border-box}
+#replay:focus-visible{outline:3px solid var(--beige);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.w{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="dots" aria-label="Scènes"></nav>
+
+<style>
+#hero h1{font-size:clamp(56px,7.6vw,128px);line-height:.88;font-weight:900;letter-spacing:-.035em}
+#hero .wrap{padding-right:min(30vw,460px)}#hero .lead{font-size:clamp(20px,2.4vw,30px);max-width:24ch;margin-top:32px;color:var(--body)}
+#hero .by{margin-top:40px;font-size:15px}
+#hero h1 .ch{display:inline-block;opacity:0;transform:translateY(-.6em) rotate(-8deg);transition:opacity .9s,transform 1.4s cubic-bezier(.3,1.6,.5,1)}
+#hero.in h1 .ch{opacity:1;transform:none}
+#hero h1.rv{opacity:1;transform:none}
+.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;font-size:14px;color:var(--body);display:flex;flex-direction:column;align-items:center;gap:6px}
+.hint i{width:2px;height:36px;background:var(--aub);animation:drip 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:760px){.waves{width:38vw;opacity:.9}#hero .wrap{padding-right:30vw}}
+</style>
+<section id="hero">
+<div class="waves" data-c="#22083D"></div>
+<div class="wrap">
+<p class="eyebrow rv">ATRP · Proposition au bureau</p>
+<h1 class="rv">D+ Social<br>Run 2027</h1>
+<p class="lead rv">Garder le soleil tous les samedis, même quand le meneur de jeu principal n’est pas là.</p>
+<p class="by rv">Arnaud Delpierre · meneur de jeu principal du D+ SR</p>
+</div>
+<div class="hint"><span>Fais défiler</span><i></i></div>
+</section>
+
+<style>
+.ideas{display:grid;gap:clamp(14px,2vw,24px)}
+.idea{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,2.4vw,32px);align-items:center;background:var(--beige);border-radius:28px;padding:clamp(20px,2.6vw,32px) clamp(22px,3vw,40px)}
+.idea .n{width:clamp(56px,6vw,80px);aspect-ratio:1;border-radius:50%;background:var(--aub);color:var(--beige);display:grid;place-items:center;font-weight:900;font-size:clamp(26px,3vw,38px)}
+</style>
+<section id="idees" class="paper">
+<div class="wrap">
+<p class="eyebrow rv">Ce que je propose</p>
+<h2 class="rv">Trois idées pour faire vivre le D+ SR en 2027</h2>
+<div class="ideas">
+<div class="idea rv"><div class="n">1</div><div><h3>Un vivier de meneurs de jeu</h3><p>Des membres de l’ATRP qui mènent une séance quand ils le souhaitent, sans engagement régulier.</p></div></div>
+<div class="idea rv"><div class="n">2</div><div><h3>Un rôle de fermeur</h3><p>Plus léger, aux côtés du meneur de jeu, et une porte d’entrée pour en recruter de nouveaux.</p></div></div>
+<div class="idea rv"><div class="n">3</div><div><h3>Une annulation simple</h3><p>Sans meneur de jeu le mercredi (J-3), la séance du samedi n’a pas lieu, et c’est normal.</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="format">
+<div class="wrap">
+<p class="eyebrow rv">Le D+ SR aujourd’hui</p>
+<h2 class="rv">Un social run du samedi, à rythme cool</h2>
+<div class="grid">
+<div class="card rv"><p class="big">10h15</p><h3>Le départ, chaque samedi</h3><p>Accueil et échauffement à 10h chez Crema Café, café d’après-run au même endroit.</p></div>
+<div class="card rv"><p class="big">~<span data-to="7">0</span> km</p><h3>Par sortie</h3><p>Des boucles dans la butte qui ne repassent jamais au même endroit.</p></div>
+<div class="card rv"><p class="big">~<span data-to="250">0</span> m</p><h3>De D+</h3><p>Escaliers et montées de Montmartre, ouverts à tous, débutants compris.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.sats{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:clamp(4px,.8vw,12px);margin:8px 0 14px}
+.sat{aspect-ratio:1;border-radius:50%;background:var(--aub);transform:scale(0);transition:transform .8s cubic-bezier(.3,1.6,.5,1),background .4s}
+.sat.x{background:transparent;border:3px solid var(--acc);position:relative}
+.sat.x::after{content:"";position:absolute;inset:18%;background:linear-gradient(45deg,transparent 44%,var(--acc) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--acc) 44% 56%,transparent 56%)}
+.in .sat{transform:scale(1)}
+.sat.x{background:var(--aub);border-color:var(--aub)}
+.sat.x::after{opacity:0;transition:opacity .3s}
+.flip .sat.x{background:transparent;border-color:var(--acc);animation:shake .9s}
+.flip .sat.x::after{opacity:1}
+@keyframes shake{0%,100%{transform:scale(1)}25%{transform:scale(1.25) rotate(-12deg)}60%{transform:scale(.9) rotate(8deg)}}
+.card.hl.pulse{animation:glow 1.8s ease 2}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(179,68,26,.35)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;color:var(--body);margin-bottom:clamp(28px,5vh,48px)}
+.legend b{color:var(--aub)}.legend .k{color:var(--acc)}
+.vs{display:grid;gap:clamp(14px,2vw,28px);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+</style>
+<section id="probleme" class="paper">
+<div class="wrap">
+<p class="eyebrow rv">Le problème</p>
+<h2 class="rv">Depuis fin septembre, près d’un samedi sur trois est annulé</h2>
+<div class="sats" id="sats" aria-label="17 samedis de septembre à décembre : 12 assurés, 5 annulés"></div>
+<div class="legend rv"><span><b>●</b> 12 samedis assurés</span><span class="k">✕ 5 annulés faute de meneur de jeu</span></div>
+<div class="vs">
+<div class="card rv"><p class="big"><span data-to="2">0</span></p><h3>Annulations de janvier à juin</h3><p>À deux meneurs de jeu avec Adam, on alternait les séances.</p></div>
+<div class="card hl rv"><p class="big"><span data-to="5">0</span></p><h3>Annulations depuis fin septembre</h3><p>Seul depuis le départ d’Adam&nbsp;: 12 samedis assurés sur 17.</p></div>
+<div class="card rv"><p class="big"><span data-to="2">0</span></p><h3>Remplaçants officieux</h3><p>Ils aident ponctuellement, trouvés à droite à gauche, sans cadre.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.names{display:flex;flex-wrap:wrap;gap:clamp(10px,1.4vw,16px);margin:clamp(8px,2vh,20px) 0 clamp(28px,5vh,48px)}
+.name{font-weight:800;font-size:clamp(22px,3.2vw,44px);padding:.2em .7em;border-radius:999px;background:var(--aub);color:var(--beige);opacity:0;transform:translateY(24px) rotate(-3deg);transition:opacity .9s,transform 1.1s cubic-bezier(.3,1.5,.5,1)}
+.in .name{opacity:1;transform:none}
+.name:nth-child(even){background:var(--acc)}
+.in .name.float{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(1.5deg)}}
+</style>
+<section id="vivier">
+<div class="wrap">
+<p class="eyebrow rv">La bonne nouvelle</p>
+<h2 class="rv">Le vivier existe déjà&nbsp;: <span id="n8">8</span> membres ont mené le D+ SR</h2>
+<div class="names" id="names"></div>
+<div class="grid">
+<div class="card rv"><h3>Seuls ou en duo</h3><p>Depuis septembre 2025, à l’occasion d’une séance ou d’un thème.</p></div>
+<div class="card hl rv"><h3>Et d’autres coups de main</h3><p>Anecdotes en route, GPS, photos, playlist… c’est venu tout seul.</p></div>
+</div>
+<p class="rv" style="margin-top:32px;font-size:clamp(18px,2vw,24px);color:var(--aub);font-weight:500">Il ne manque qu’un cadre pour que ces coups de main deviennent un vrai relais.</p>
+</div>
+</section>
+
+<style>
+.tag{display:inline-block;font-weight:700;font-size:14px;background:var(--aub);color:var(--beige);border-radius:999px;padding:4px 14px;margin-bottom:16px}
+.quote{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.2;margin-bottom:12px}
+</style>
+<section id="freins" class="paper">
+<div class="wrap">
+<p class="eyebrow rv">Devenir meneur de jeu</p>
+<h2 class="rv">Des freins possibles, un plan pour rassurer</h2>
+<div class="grid">
+<div class="card rv"><span class="tag">Calendrier</span><p class="quote" style="color:var(--aub)">«&nbsp;Je ne peux pas m’engager tous les samedis&nbsp;»</p><p>Chacun choisit ses samedis de présence selon ce qu’il a de libre.</p></div>
+<div class="card rv"><span class="tag">Confiance</span><p class="quote" style="color:var(--aub)">«&nbsp;Mener un groupe, je ne sais pas faire&nbsp;»</p><p>Un kit prêt à l’emploi et, si besoin, une montée en douceur.</p></div>
+<div class="card rv"><span class="tag">Responsabilité</span><p class="quote" style="color:var(--aub)">«&nbsp;Et s’il arrive quelque chose&nbsp;?&nbsp;»</p><p>Un petit protocole dans le kit du meneur de jeu dit quoi faire en cas de pépin.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+#bascule .wrap{padding-right:min(30vw,460px)}#bascule h2{font-size:clamp(40px,7vw,104px);max-width:13ch;color:var(--beige)}
+#bascule .l2{color:transparent;background:linear-gradient(90deg,var(--accl) 50%,rgba(242,162,110,.15) 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-position 3s cubic-bezier(.2,.8,.2,1) 1.6s,opacity 1.4s,transform 1.4s}
+#bascule.in .l2{background-position:0 0}
+#bascule.in .waves svg{animation-duration:7s}
+@media(max-width:760px){#bascule .wrap{padding-right:30vw}}
+</style>
+<section id="bascule" class="dark">
+<div class="waves" data-c="#E8E4D9"></div>
+<div class="wrap">
+<p class="eyebrow rv">Le principe pour 2027</p>
+<h2 class="rv">On ne cherche pas un nouvel Adam.</h2>
+<h2 class="rv l2" style="margin-top:-24px">On rend le relais facile.</h2>
+</div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);position:relative}
+.flow::before{content:"";position:absolute;left:0;right:0;top:34px;height:4px;background:var(--aub);transform:scaleX(0);transform-origin:left;transition:transform 4s cubic-bezier(.3,.7,.2,1) .6s}
+.in .flow::before{transform:scaleX(1)}
+.step{position:relative;padding-top:64px}
+.step .dot{position:absolute;top:20px;left:0;width:32px;height:32px;border-radius:50%;background:var(--paper);border:4px solid var(--aub)}
+.step .dot{transition:background .4s,transform .4s}
+.in .step .dot{background:var(--aub);transform:scale(1.15)}
+.in .step:nth-child(1) .dot{transition-delay:.8s}.in .step:nth-child(2) .dot{transition-delay:1.9s}.in .step:nth-child(3) .dot{transition-delay:3s}.in .step:nth-child(4) .dot{transition-delay:4.1s}
+.in .step.end .dot{background:var(--acc);border-color:var(--acc);animation:ping 2s 4.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(179,68,26,.55)}100%{box-shadow:0 0 0 18px rgba(179,68,26,0)}}
+.step .lbl{font-size:13px;font-weight:700;color:var(--acc);margin-bottom:6px}
+.com{margin-top:clamp(28px,5vh,48px);background:var(--aub);color:var(--beige);border-radius:28px;padding:clamp(20px,2.6vw,32px) clamp(22px,3vw,40px);font-size:clamp(18px,2vw,24px)}
+.com b{color:var(--accl)}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow::before{top:0;bottom:0;left:14px;right:auto;width:4px;height:auto;transform:scaleY(0);transform-origin:top}.in .flow::before{transform:scaleY(1)}.step{padding:0 0 8px 52px}.step .dot{top:0}}
+</style>
+<section id="calendrier-partage">
+<div class="wrap">
+<p class="eyebrow rv">Proposition 1 · Le vivier de meneurs de jeu</p>
+<h2 class="rv">Un calendrier partagé où chacun pose ses samedis</h2>
+<div class="flow">
+<div class="step rv"><span class="dot"></span><p class="lbl">Le calendrier</p><h3>Je pose les dates clés</h3><p>Mes absences, et les week-ends de course ATRP où moins de meneurs de jeu seront dispo.</p></div>
+<div class="step rv"><span class="dot"></span><p class="lbl">Le calendrier</p><h3>Chacun se positionne</h3><p>Les samedis qu’il peut ou veut mener, et ses samedis impossibles.</p></div>
+<div class="step rv"><span class="dot"></span><p class="lbl">Le groupe WhatsApp</p><h3>On s’organise</h3><p>Entre meneurs de jeu&nbsp;: trouver un fermeur, se relayer.</p></div>
+<div class="step end rv"><span class="dot"></span><p class="lbl">Personne le mercredi (J-3)</p><h3>On annule</h3><p>Sans culpabiliser. C’est prévu dans le fonctionnement.</p></div>
+</div>
+<p class="com rv"><b>La com’ reste assurée par Arnaud, quoi qu’il arrive</b>&nbsp;: annonce, relance, bonjour et après-run.</p>
+</div>
+</section>
+
+<style>
+.kit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,2vw,28px)}
+.kit .stack{display:grid;gap:clamp(12px,1.6vw,20px)}
+.traces{display:flex;gap:8px;margin:20px 0 8px;flex-wrap:wrap}
+.traces svg{width:clamp(38px,4.4vw,56px);height:auto}
+.traces path{stroke:var(--aub);stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 2.6s ease}
+.in .traces path{stroke-dashoffset:0}
+.trail{margin-top:18px;position:relative}
+.trail svg{width:100%;height:auto;display:block}
+.trail .ln{fill:none;stroke:var(--aub);stroke-width:5;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 5s ease 1s;opacity:.85}
+.in .trail .ln{stroke-dashoffset:0}
+.trail .run{fill:var(--acc)}
+@media(max-width:760px){.kit{grid-template-columns:1fr}}
+</style>
+<section id="kit" class="paper">
+<div class="wrap">
+<p class="eyebrow rv">Proposition 2 · Le kit du meneur de jeu</p>
+<h2 class="rv">Rien à préparer, à part choisir une trace</h2>
+<div class="kit">
+<div class="card rv"><p class="big"><span data-to="8">0</span></p><h3>Traces dans la bibliothèque</h3><p>Pour varier les parcours, et éviter de refaire une énième fois la M24. Huit aujourd’hui, d’autres à venir.</p><div class="traces" id="traces" aria-hidden="true"></div><div class="trail" aria-hidden="true"><svg viewBox="0 0 400 120"><path id="m24" class="ln" d="M10 90 C40 20 70 20 90 70 S140 110 160 50 S220 0 240 60 S300 110 320 40 S370 30 390 80"/><circle class="run" r="9"><animateMotion dur="10s" repeatCount="indefinite" rotate="auto"><mpath href="#m24"/></animateMotion></circle></svg></div></div>
+<div class="stack">
+<div class="card rv"><h3>Un déroulé type</h3><p>De l’accueil à 10h au retour chez Crema Café.</p></div>
+<div class="card rv"><h3>Briefing et échauffement</h3><p>Le briefing de départ et l’échauffement sur place, rien à improviser.</p></div>
+<div class="card rv"><h3>Un petit protocole</h3><p>Numéros d’urgence et conduite à tenir en cas de pépin.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.climb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);align-items:end}
+.climb .card:nth-of-type(1){min-height:240px}.climb .card:nth-of-type(2){min-height:300px}.climb .card:nth-of-type(3){min-height:360px}
+.climb{position:relative}
+.hopper{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--acc);left:calc(16.6% - 14px);bottom:250px;opacity:0;z-index:3}
+.in .hopper{animation:hop 7s cubic-bezier(.4,0,.3,1) 1.8s forwards}
+@keyframes hop{0%{opacity:0;transform:translate(0,-40px)}10%{opacity:1;transform:translate(0,0)}30%{transform:translate(0,0)}45%{transform:translate(calc(var(--cw)*.5),-110px)}55%{transform:translate(calc(var(--cw)*1),-60px)}70%{transform:translate(calc(var(--cw)*1),-60px)}85%{transform:translate(calc(var(--cw)*1.5),-170px)}100%{opacity:1;transform:translate(calc(var(--cw)*2),-120px)}}
+@media(max-width:760px){.hopper{display:none}}
+.climb .lbl{font-size:13px;font-weight:700;color:var(--acc);margin-bottom:6px}.climb .hl .lbl{color:var(--accl)}
+@media(max-width:760px){.climb{grid-template-columns:1fr}.climb .card{min-height:0!important}}
+</style>
+<section id="montee">
+<div class="wrap">
+<p class="eyebrow rv">Proposition 3 · Si besoin</p>
+<h2 class="rv">Une montée en douceur, pour qui ne se sent pas encore prêt</h2>
+<div class="climb" id="climb"><span class="hopper" aria-hidden="true"></span>
+<div class="card rv"><p class="lbl">Étape 1</p><h3>Fermeur</h3><p>Il ferme la marche pendant que je mène. Il découvre les traces et le groupe.</p></div>
+<div class="card rv"><p class="lbl">Étape 2</p><h3>Meneur de jeu accompagné</h3><p>Il mène la séance, et je ferme la marche derrière lui.</p></div>
+<div class="card hl rv"><p class="lbl">Étape 3</p><h3>Meneur de jeu</h3><p>Il mène sans moi, seul ou avec un fermeur.</p></div>
+</div>
+<p class="rv" style="margin-top:32px;font-size:clamp(17px,1.8vw,22px)">Proposer d’être d’abord fermeur, c’est aussi un moyen de recruter&nbsp;: un rôle léger, qu’on peut demander aux habitués le samedi même.</p>
+</div>
+</section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);border-top:6px solid var(--aub);padding-top:clamp(24px,4vh,40px)}
+.tl .when{font-size:14px;font-weight:700;color:var(--acc);margin-bottom:8px}
+.tl .test{background:var(--aub);color:var(--beige);border-radius:28px;padding:24px;margin-top:-12px}
+.tl .test .when{color:var(--accl)}.tl .test p{color:var(--soft)}
+.date{font-size:clamp(44px,5vw,72px);font-weight:900;line-height:.9;letter-spacing:-.03em;margin:4px 0 10px}
+.tl{position:relative;border-top-color:transparent}
+.tl::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px;background:var(--aub);transform:scaleX(0);transform-origin:left;transition:transform 3.5s cubic-bezier(.3,.7,.2,1) .4s}
+.in .tl::before{transform:scaleX(1)}
+.date{display:inline-block;transform:perspective(500px) rotateX(-90deg);transform-origin:top;transition:transform 1.6s cubic-bezier(.3,1.6,.5,1) 3.8s}
+.in .date{transform:none}
+@media(max-width:760px){.tl{grid-template-columns:1fr}.tl .test{margin-top:0}}
+</style>
+<section id="calendrier" class="paper">
+<div class="wrap">
+<p class="eyebrow rv">Comment y arriver</p>
+<h2 class="rv">Un premier test dès le samedi 6 février</h2>
+<div class="tl">
+<div class="rv"><p class="when">Fin décembre</p><h3>Validation</h3><p>Le bureau valide le fonctionnement. Je crée le calendrier partagé et le groupe WhatsApp, et je partage le kit.</p></div>
+<div class="rv"><p class="when">Janvier</p><h3>Recrutement</h3><p>D’abord aux 2 remplaçants récents, pour tester le principe et la proposition. Puis à ceux qui ont déjà mené le D+ SR et, si ça ne suffit pas, un appel dans le groupe du D+ SR.</p></div>
+<div class="rv"><p class="when">Dès février</p><h3>Premiers relais</h3><p>Certains commencent comme fermeur, d’autres mènent déjà s’ils sont motivés.</p></div>
+<div class="test rv"><p class="when">Le test</p><p class="date">06.02</p><p>Je suis absent ce week-end-là&nbsp;: le D+ SR a lieu sans moi.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+#fin h2{color:var(--beige);max-width:14ch}
+#fin .ask{font-size:clamp(22px,2.8vw,36px);font-weight:700;color:var(--accl);margin-top:clamp(24px,4vh,40px);max-width:22ch;line-height:1.15}
+#fin .sun{position:absolute;right:clamp(-120px,-6vw,-40px);bottom:clamp(-120px,-6vw,-40px);width:clamp(220px,34vw,460px);aspect-ratio:1;border-radius:50%;background:var(--accl);z-index:1;transform:scale(.3);opacity:0;transition:transform 3.2s cubic-bezier(.2,.8,.2,1) .6s,opacity 2s .6s}
+#fin.in .sun{transform:scale(1);opacity:1}
+#fin .rays{position:absolute;inset:-40%;background:repeating-conic-gradient(rgba(242,162,110,.28) 0 6deg,transparent 6deg 18deg);border-radius:50%;animation:spin 40s linear infinite;-webkit-mask:radial-gradient(circle,transparent 34%,#000 36%,transparent 70%);mask:radial-gradient(circle,transparent 34%,#000 36%,transparent 70%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#fin .tiny{margin-top:48px;font-size:14px}
+</style>
+<section id="fin" class="dark">
+<div class="sun" aria-hidden="true"><div class="rays"></div></div>
+<div class="wrap">
+<p class="eyebrow rv">En résumé</p>
+<h2 class="rv">Un calendrier, un kit, des meneurs de jeu</h2>
+<p class="rv" style="font-size:clamp(18px,2vw,24px);max-width:36ch">Le D+ SR ne dépend plus d’une seule personne, sans demander à quiconque de s’engager tous les samedis.</p>
+<p class="ask rv">Si la proposition vous va, on peut la lancer dès janvier.</p>
+<button id="replay" class="rv" type="button">↺ Rejouer depuis le début</button>
+<p class="tiny rv">🌞 D+ Social Run · ATRP Paris · Arnaud Delpierre</p>
+</div>
+</section>
+
+<script>
+{
+  /* Bandes ondulées façon ATRP, dessinées une fois puis animées en CSS */
+  const band=(x0,w,A,lam,phi,H)=>{const L=[],R=[];for(let y=-40;y<=H+40;y+=8){const t=2*Math.PI*y/lam;L.push(`${(x0+A*Math.sin(t)).toFixed(1)} ${y}`);R.push(`${(x0+w+A*Math.sin(t+phi)+6*Math.sin(2*t)).toFixed(1)} ${y}`)}return 'M'+L.join(' L')+' L'+R.reverse().join(' L')+'Z'};
+  document.querySelectorAll('.waves').forEach(el=>{const H=1760;el.innerHTML=`<svg viewBox="0 0 620 ${H}" preserveAspectRatio="xMinYMin slice" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<path fill="${el.dataset.c}" d="${band(40+i*96,46,20,170,.9,H)}"/>`).join('')}</svg>`});
+
+  /* 17 samedis de septembre à décembre 2026 : annulés les 3/10, 17/10, 24/10, 12/12 et 26/12 */
+  const off=new Set([4,6,7,14,16]);
+  const sats=document.getElementById('sats');
+  sats.innerHTML=Array.from({length:17},(_,i)=>`<span class="sat${off.has(i)?' x':''}" style="transition-delay:${400+i*170}ms"></span>`).join('');
+
+  /* Prénoms du vivier */
+  const names=['Nina','Flore','Valentin','Justin','Sarah-Lou','Julien','Richard','Anne'];
+  document.getElementById('names').innerHTML=names.map((n,i)=>`<span class="name" style="transition-delay:${600+i*300}ms">${n}</span>`).join('');
+
+  /* Huit petites traces dessinées */
+  const shapes=['M10 40 C10 10 50 10 50 40 C50 10 90 10 90 40 L50 90 Z','M50 5 L62 38 L95 38 L68 58 L78 92 L50 72 L22 92 L32 58 L5 38 L38 38 Z','M15 15 L85 85 M85 15 L15 85','M5 70 Q20 10 35 60 T65 40 T95 50','M15 85 L15 20 L50 50 L85 20 L85 85','M20 20 L80 20 L80 80 L20 80 Z','M50 10 L50 90 M30 30 Q50 10 70 30 M30 70 Q50 90 70 70','M10 60 Q30 20 50 60 Q70 100 90 50'];
+  document.getElementById('traces').innerHTML=shapes.map((d,i)=>`<svg viewBox="0 0 100 100"><path d="${d}" style="transition-delay:${800+i*400}ms"/></svg>`).join('');
+
+  /* Titres : mot par mot */
+  document.querySelectorAll('section h2:not(.l2)').forEach(h=>{
+    const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/([ \n\t]+)/).forEach(t=>{if(!t)return;if(/^[ \n\t]+$/.test(t)){f.append(t);return}const sp=document.createElement('span');sp.className='w';sp.textContent=t;f.append(sp)});c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('w'))walk(c)})};
+    walk(h);h.querySelectorAll('.w').forEach((w,i)=>w.style.transitionDelay=(200+i*150)+'ms');h.classList.remove('rv');
+  });
+  /* Hero : lettre par lettre */
+  const h1=document.querySelector('#hero h1');
+  h1.innerHTML=h1.innerHTML.split('<br>').map(l=>[...l].map(c=>c===' '?' ':`<span class="ch">${c}</span>`).join('')).join('<br>');
+  h1.querySelectorAll('.ch').forEach((c,i)=>c.style.transitionDelay=(300+i*140)+'ms');
+
+  /* Compteurs */
+  const count=el=>{const to=+el.dataset.to,d=3600,t0=performance.now()+1200;const f=now=>{const k=Math.max(0,Math.min(1,(now-t0)/d)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;if(el.closest('section.in'))el.textContent=Math.round(to*e);if(k<1&&el.closest('section.in'))requestAnimationFrame(f)};requestAnimationFrame(f)};
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const timers={};
+  const extra={
+    probleme:s=>timers.probleme=setTimeout(()=>{s.querySelector('#sats').classList.add('flip');s.querySelector('.card.hl').classList.add('pulse')},400+17*170+1500),
+    vivier:s=>timers.vivier=setTimeout(()=>s.querySelectorAll('.name').forEach((n,i)=>{n.style.animationDelay=(i*.35)+'s';n.classList.add('float')}),600+8*300+1200)
+  };
+  const enter=sec=>{
+    sec.classList.add('in');
+    sec.querySelectorAll('[data-to]').forEach(el=>reduce?el.textContent=el.dataset.to:count(el));
+    if(!reduce)extra[sec.id]?.(sec);
+  };
+  const leave=sec=>{
+    sec.classList.remove('in');clearTimeout(timers[sec.id]);
+    sec.querySelectorAll('.flip,.pulse,.float').forEach(e=>e.classList.remove('flip','pulse','float'));
+    sec.querySelectorAll('[data-to]').forEach(el=>el.textContent='0');
+  };
+  /* Les scènes se jouent à chaque passage */
+  let ready=false;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!ready&&e.target.id==='hero')return;
+    if(e.isIntersecting&&e.intersectionRatio>=.22){if(!e.target.classList.contains('in'))enter(e.target)}
+    else if(!e.isIntersecting)leave(e.target);
+  }),{threshold:[0,.22]});
+  document.querySelectorAll('section').forEach(s=>io.observe(s));
+  /* Ouverture : on attend que la page soit visible et la police chargée */
+  const hero=document.getElementById('hero');
+  const start=()=>{if(ready||document.visibilityState!=='visible')return;ready=true;
+    Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(()=>{const r=hero.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)enter(hero)},450))};
+  document.addEventListener('visibilitychange',start);start();
+  document.getElementById('replay').addEventListener('click',()=>{document.querySelectorAll('section.in').forEach(leave);scrollTo({top:0,behavior:'auto'});requestAnimationFrame(()=>requestAnimationFrame(()=>enter(hero)))});
+
+  /* Points de navigation */
+  const secs=[...document.querySelectorAll('section')],nav=document.getElementById('dots');
+  const titles=secs.map(s=>(s.querySelector('h1,h2')?.textContent||s.id).trim());
+  nav.innerHTML=secs.map((s,i)=>`<button aria-label="${titles[i].replace(/"/g,'')}" data-i="${i}"></button>`).join('');
+  nav.addEventListener('click',e=>{const i=e.target.dataset.i;if(i!=null)secs[i].scrollIntoView({behavior:reduce?'auto':'smooth'})});
+  const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);nav.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i))}}),{threshold:.5});
+  secs.forEach(s=>navIO.observe(s));
+  addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key))return;const y=scrollY+innerHeight/2;let i=secs.findIndex(s=>s.offsetTop+s.offsetHeight>y);i=Math.max(0,Math.min(secs.length-1,i+(/Down/.test(e.key)?1:-1)));e.preventDefault();secs[i].scrollIntoView({behavior:reduce?'auto':'smooth'})});
+
+  /* Montée : largeur d'une colonne pour le saut */
+  const climb=document.getElementById('climb');
+  const cw=()=>climb.style.setProperty('--cw',(climb.clientWidth/3)+'px');
+  const cro=new ResizeObserver(cw);cro.observe(climb);
+
+  /* Parallaxe des vagues */
+  const wv=[...document.querySelectorAll('.waves')];
+  /* Barre de progression */
+  const bar=document.getElementById('bar');
+  const onScroll=()=>{const h=document.documentElement;bar.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%';if(!reduce)wv.forEach(w=>{const r=w.parentElement.getBoundingClientRect();w.firstElementChild.style.top=(-340+Math.max(-300,Math.min(300,r.top*-.18))).toFixed(1)+'px'})};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
